@@ -34,7 +34,7 @@ class MataPelajaranUmumSeeder extends Seeder
 
         foreach ($mataPelajaranUmum as $mapel) {
             DB::table('mata_pelajaran')->insert([
-                'id_kompetensi' => null, // Mata pelajaran umum tidak terikat kompetensi keahlian
+                'id_konsentrasi' => null, // Mata pelajaran umum tidak terikat konsentrasi keahlian
                 'id_fase' => null, // Bisa diisi nanti sesuai kebutuhan fase
                 'nama_mapel' => $mapel,
                 'jenis_mapel' => 'umum', // Jenis mata pelajaran umum

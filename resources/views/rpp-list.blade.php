@@ -168,14 +168,6 @@
                 <span>RPP Saya</span>
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-graduation-cap w-5 text-center"></i>
-                <span>Mata Pelajaran</span>
-            </a>
-            <a href="#" class="nav-link">
-                <i class="fas fa-chart-line w-5 text-center"></i>
-                <span>Analisis</span>
-            </a>
-            <a href="#" class="nav-link">
                 <i class="fas fa-cog w-5 text-center"></i>
                 <span>Pengaturan</span>
             </a>

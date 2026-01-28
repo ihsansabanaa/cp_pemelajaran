@@ -358,10 +358,63 @@
                 print-color-adjust: exact;
             }
         }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .animate-fade-out {
+            animation: fadeOut 0.3s ease-in-out forwards;
+        }
     </style>
 </head>
 </head>
 <body class="page-container">
+    <!-- Flash Messages (Fixed Position - tidak menggeser layout) -->
+    @if(session('success'))
+        <div class="fixed top-4 right-4 z-50 max-w-md animate-fade-in" id="flash-message">
+            <div class="bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 flex items-start gap-3 shadow-lg">
+                <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium">{{ session('success') }}</span>
+            </div>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="fixed top-4 right-4 z-50 max-w-md animate-fade-in" id="flash-message">
+            <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 flex items-start gap-3 shadow-lg">
+                <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium">{{ session('error') }}</span>
+            </div>
+        </div>
+    @endif
+
     <!-- Sidebar -->
     <div class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 flex flex-col z-50 transform transition-transform duration-300 ease-in-out lg:translate-x-0 -translate-x-full" id="sidebar">
         <!-- Logo -->
@@ -389,14 +442,6 @@
                 <span>RPP Saya</span>
             </a>
             <a href="#" class="nav-link">
-                <i class="fas fa-graduation-cap w-5 text-center"></i>
-                <span>Mata Pelajaran</span>
-            </a>
-            <a href="#" class="nav-link">
-                <i class="fas fa-chart-line w-5 text-center"></i>
-                <span>Analisis</span>
-            </a>
-            <a href="#" class="nav-link">
                 <i class="fas fa-cog w-5 text-center"></i>
                 <span>Pengaturan</span>
             </a>
@@ -412,9 +457,9 @@
                     <p class="text-sm font-medium text-gray-900 truncate">{{ auth()->user()->name }}</p>
                     <p class="text-xs text-gray-500 truncate">{{ auth()->user()->email }}</p>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
+                <form id="logoutForm" action="{{ route('logout') }}" method="POST" style="display: inline;">
                     @csrf
-                    <button type="submit" class="text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+                    <button type="submit" onclick="return confirm('Apakah Anda yakin ingin logout?')" class="text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -433,17 +478,6 @@
             </div>
 
             <div class="flex-1 flex justify-end items-center gap-4">
-                <div class="relative max-w-xl lg:w-80">
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <i class="fas fa-search text-gray-400"></i>
-                    </div>
-                    <input
-                        type="text"
-                        class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg bg-gray-50 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-sm"
-                        placeholder="Cari RPP, mata pelajaran..."
-                    >
-                </div>
-
                 <div class="flex items-center gap-2">
                     <button class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
                         <i class="fas fa-bell"></i>
@@ -491,15 +525,6 @@
                     </div>
                 </div>
             </div>
-
-            @if(session('success'))
-                <div class="alert alert-success shadow-md mb-4 py-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current flex-shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="text-sm">{{ session('success') }}</span>
-                </div>
-            @endif
 
             <!-- Filter Card dengan Tabs -->
             <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
@@ -582,7 +607,7 @@
                                         </div>
                                         <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Wajib</span>
                                     </div>
-                                    <select id="bidang_keahlian" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm text-gray-900 font-medium">
+                                    <select id="bidang_keahlian" autocomplete="off" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm text-gray-900 font-medium">
                                         <option value="" disabled selected>-- Pilih Bidang Keahlian --</option>
                                         @foreach($bidangKeahlian as $bidang)
                                             <option value="{{ $bidang->id_bidang }}">{{ $bidang->nama_bidang }}</option>
@@ -599,7 +624,7 @@
                                         </div>
                                         <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Wajib</span>
                                     </div>
-                                    <select id="program_keahlian" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all text-sm text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
+                                    <select id="program_keahlian" autocomplete="off" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary transition-all text-sm text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
                                         <option value="" disabled selected>-- Pilih Program Keahlian --</option>
                                     </select>
                                 </div>
@@ -613,7 +638,7 @@
                                         </div>
                                         <span class="px-3 py-1 bg-gray-400 text-white text-xs font-bold rounded-full">Opsional</span>
                                     </div>
-                                    <select id="konsentrasi_keahlian" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all text-sm text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
+                                    <select id="konsentrasi_keahlian" autocomplete="off" class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all text-sm text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
                                         <option value="" disabled selected>-- Pilih Konsentrasi Keahlian --</option>
                                     </select>
                                 </div>
@@ -691,7 +716,7 @@
                                         </div>
                                         <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Wajib</span>
                                     </div>
-                                    <select id="fase_umum" class="w-full px-4 py-3.5 bg-white border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 font-medium">
+                                    <select id="fase_umum" autocomplete="off" class="w-full px-4 py-3.5 bg-white border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-primary/20 focus:border-primary transition-all text-gray-900 font-medium">
                                         <option value="" disabled selected>-- Pilih Fase --</option>
                                         @foreach($fase as $f)
                                             <option value="{{ $f->id_fase }}">Fase {{ $f->nama_fase }}</option>
@@ -708,7 +733,7 @@
                                         </div>
                                         <span class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">Wajib</span>
                                     </div>
-                                    <select id="mata_pelajaran_umum" class="w-full px-4 py-3.5 bg-white border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
+                                    <select id="mata_pelajaran_umum" autocomplete="off" class="w-full px-4 py-3.5 bg-white border-2 border-gray-300 rounded-xl focus:ring-4 focus:ring-secondary/20 focus:border-secondary transition-all text-gray-900 font-medium disabled:bg-gray-100 disabled:cursor-not-allowed" disabled>
                                         <option value="" disabled selected>-- Pilih Mata Pelajaran --</option>
                                     </select>
                                 </div>
@@ -1462,6 +1487,18 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             console.log('DOM fully loaded');
+
+            // Auto-dismiss flash messages after 3 seconds
+            const flashMessage = document.getElementById('flash-message');
+            if (flashMessage) {
+                setTimeout(function() {
+                    flashMessage.classList.remove('animate-fade-in');
+                    flashMessage.classList.add('animate-fade-out');
+                    setTimeout(function() {
+                        flashMessage.remove();
+                    }, 300);
+                }, 3000); // 3 seconds
+            }
 
             // User Menu Dropdown
             const userMenuButton = document.getElementById('userMenuButton');

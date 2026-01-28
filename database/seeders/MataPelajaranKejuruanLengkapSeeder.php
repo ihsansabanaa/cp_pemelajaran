@@ -40,7 +40,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
             'Desain dan Teknik Furnitur' => [
                 'Desain dan Teknik Furnitur',
             ],
-            
+
             // 2. Teknologi Manufaktur dan Rekayasa
             'Teknik Pemesinan' => [
                 'Teknik Pemesinan',
@@ -104,7 +104,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
                 'Teknik Pembuatan Kain',
                 'Teknik Penyempurnaan Tekstil',
             ],
-            
+
             // 3. Energi dan Pertambangan
             'Teknik Instalasi Tenaga Listrik' => [
                 'Teknik Instalasi Tenaga Listrik',
@@ -130,7 +130,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
                 'Teknik Pemboran Minyak dan Gas',
                 'Teknik Pengolahan Minyak, Gas dan Petrokimia',
             ],
-            
+
             // 4. Teknologi Informasi
             'Rekayasa Perangkat Lunak' => [
                 'Rekayasa Perangkat Lunak',
@@ -146,7 +146,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
                 'Teknik Jaringan Akses Telekomunikasi',
                 'Teknik Transmisi Telekomunikasi',
             ],
-            
+
             // 5. Kesehatan dan Pekerjaan Sosial
             'Caregiving' => [
                 'Penunjang Keperawatan dan Caregiving',
@@ -164,7 +164,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
             'Pekerjaan Sosial' => [
                 'Pekerjaan Sosial',
             ],
-            
+
             // 6. Agribisnis dan Agriteknologi
             'Tanaman Perkebunan' => [
                 'Tanaman Perkebunan',
@@ -198,7 +198,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
             'Kehutanan' => [
                 'Kehutanan',
             ],
-            
+
             // 7. Kemaritiman
             'Teknika Kapal Penangkap Ikan' => [
                 'Teknika Kapal Penangkap Ikan',
@@ -212,7 +212,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
             'Nautika Kapal Niaga' => [
                 'Nautika Kapal Niaga',
             ],
-            
+
             // 8. Bisnis dan Manajemen
             'Bisnis Digital' => [
                 'Bisnis Digital',
@@ -229,7 +229,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
             'Akuntansi' => [
                 'Akuntansi',
             ],
-            
+
             // 9. Pariwisata
             'Ekowisata' => [
                 'Usaha Layanan Wisata',
@@ -245,7 +245,7 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
                 'Tata Kecantikan Kulit dan Rambut',
                 'Spa dan Beauty Therapy',
             ],
-            
+
             // 10. Seni dan Ekonomi Kreatif
             'Seni Lukis' => [
                 'Seni Lukis',
@@ -290,23 +290,23 @@ class MataPelajaranKejuruanLengkapSeeder extends Seeder
         ];
 
         // Insert data ke database
-        foreach ($dataMapel as $namaKompetensi => $mataPelajaran) {
-            // Cari id_kompetensi berdasarkan nama
-            $idKompetensi = DB::table('kompetensi_keahlian')
-                ->where('nama_kompetensi', $namaKompetensi)
-                ->value('id_kompetensi');
+        foreach ($dataMapel as $namaKonsentrasi => $mataPelajaran) {
+            // Cari id_konsentrasi berdasarkan nama
+            $idKonsentrasi = DB::table('konsentrasi_keahlian')
+                ->where('nama_konsentrasi', $namaKonsentrasi)
+                ->value('id_konsentrasi');
 
-            if ($idKompetensi) {
+            if ($idKonsentrasi) {
                 foreach ($mataPelajaran as $mapel) {
                     // Cek apakah mata pelajaran sudah ada
                     $exists = DB::table('mata_pelajaran')
-                        ->where('id_kompetensi', $idKompetensi)
+                        ->where('id_konsentrasi', $idKonsentrasi)
                         ->where('nama_mapel', $mapel)
                         ->exists();
 
                     if (!$exists) {
                         DB::table('mata_pelajaran')->insert([
-                            'id_kompetensi' => $idKompetensi,
+                            'id_konsentrasi' => $idKonsentrasi,
                             'id_fase' => null,
                             'nama_mapel' => $mapel,
                             'jenis_mapel' => 'kejuruan',

@@ -744,7 +744,7 @@ Untuk SETIAP tujuan pembelajaran yang ada di "{$rppData['tujuan_pembelajaran']}"
      * **Kreativitas ({$dimensiProfil}):** Pendekatan inovatif, solusi original, eksplorasi di luar instruksi
 
    **Instrumen:** Lembar observasi dengan checklist atau rubrik sederhana (Skala 1-4)
-   
+
    **Contoh Format Observasi:**
    | Nama Siswa | Kolaborasi | Penalaran | Kemandirian | Kreativitas | Catatan |
    |------------|------------|-----------|-------------|-------------|---------|

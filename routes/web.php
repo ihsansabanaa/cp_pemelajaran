@@ -54,3 +54,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/mata-pelajaran/{idKonsentrasi}/{idFase}', [\App\Http\Controllers\Api\ApiController::class, 'getMataPelajaran']);
     Route::post('/api/cp-detail', [\App\Http\Controllers\Api\ApiController::class, 'getCpDetail']);
 });
+
+// Admin Routes
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/users', [\App\Http\Controllers\AdminController::class, 'users'])->name('users');
+    Route::post('/users', [\App\Http\Controllers\AdminController::class, 'storeUser'])->name('users.store');
+    Route::put('/users/{id}', [\App\Http\Controllers\AdminController::class, 'updateUser'])->name('users.update');
+    Route::delete('/users/{id}', [\App\Http\Controllers\AdminController::class, 'deleteUser'])->name('users.delete');
+});

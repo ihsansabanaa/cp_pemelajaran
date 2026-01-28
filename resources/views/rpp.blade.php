@@ -66,7 +66,7 @@
                         </svg>
                         <span>Dashboard CP</span>
                     </a>
-                    
+
                     <!-- User Dropdown -->
                     <div class="relative" style="overflow: visible;">
                         <button id="userMenuButton" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors">
@@ -81,7 +81,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        
+
                         <!-- Dropdown Menu -->
                         <div id="userMenuDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-2xl border border-gray-200" style="z-index: 9999;">
                             <div class="px-4 py-3 border-b border-gray-200">
@@ -135,7 +135,7 @@
             <!-- Form RPP -->
             <form id="rppForm" class="space-y-6">
                 @csrf
-                
+
                 <!-- Section: Identifikasi -->
                 <div class="bg-white rounded-2xl shadow-lg border border-gray-200">
                     <div class="px-8 py-6 border-b border-gray-200 bg-primary">
@@ -145,7 +145,7 @@
                         <!-- Dimensi Profil Lulusan -->
                         <div class="mb-6">
                             <label class="block text-sm font-bold text-gray-900 mb-3">
-                                Dimensi Profil Lulusan: 
+                                Dimensi Profil Lulusan:
                                 <span class="font-normal text-gray-600">Pilihlah dimensi profil lulusan yang akan dicapai dalam pembelajaran</span>
                             </label>
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -293,16 +293,16 @@
         // Form Submit Handler
         document.getElementById('rppForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const formData = new FormData(this);
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-            
+
             // Collect all checked dimensions
             const dimensiProfil = [];
             document.querySelectorAll('input[name="dimensi_profil[]"]:checked').forEach(checkbox => {
                 dimensiProfil.push(checkbox.value);
             });
-            
+
             const data = {
                 dimensi_profil: dimensiProfil,
                 tujuan_pembelajaran: formData.get('tujuan_pembelajaran'),
@@ -315,34 +315,34 @@
                 jumlah_pertemuan: formData.get('jumlah_pertemuan') || 1,
                 jam_pelajaran: formData.get('jam_pelajaran') || 2
             };
-            
+
             // Validation
             if (dimensiProfil.length === 0) {
                 alert('Silakan pilih minimal satu Dimensi Profil Lulusan');
                 return;
             }
-            
+
             if (!data.tujuan_pembelajaran || data.tujuan_pembelajaran.trim() === '') {
                 alert('Tujuan Pembelajaran wajib diisi');
                 return;
             }
-            
+
             if (!data.praktik_pedagogis || data.praktik_pedagogis.trim() === '') {
                 alert('Praktik Pedagogis wajib diisi');
                 return;
             }
-            
+
             if (!data.lingkungan_pembelajaran || data.lingkungan_pembelajaran.trim() === '') {
                 alert('Lingkungan Pembelajaran wajib diisi');
                 return;
             }
-            
+
             // Show loading
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Memproses...';
-            
+
             try {
                 const response = await fetch('{{ route("rpp.store") }}', {
                     method: 'POST',
@@ -354,9 +354,9 @@
                     },
                     body: JSON.stringify(data)
                 });
-                
+
                 const result = await response.json();
-                
+
                 if (result.success) {
                     // Tampilkan hasil dalam modal
                     showResultModal(result.data.langkah_pembelajaran, data);
@@ -376,7 +376,7 @@
         function showResultModal(langkahPembelajaran, formData) {
             // Buat elemen modal jika belum ada
             let modal = document.getElementById('resultModal');
-            
+
             if (!modal) {
                 modal = document.createElement('div');
                 modal.id = 'resultModal';
@@ -405,7 +405,7 @@
                     </div>
                 `;
                 document.body.appendChild(modal);
-                
+
                 // Tambahkan event listener untuk tombol simpan
                 modal.querySelector('#saveRppBtn').addEventListener('click', async () => {
                     try {
@@ -413,7 +413,7 @@
                         const originalText = saveBtn.innerHTML;
                         saveBtn.disabled = true;
                         saveBtn.innerHTML = '<svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Menyimpan...';
-                        
+
                         const response = await fetch('{{ route("rpp.save-generated") }}', {
                             method: 'POST',
                             headers: {
@@ -427,9 +427,9 @@
                                 langkah_pembelajaran: langkahPembelajaran
                             })
                         });
-                        
+
                         const result = await response.json();
-                        
+
                         if (result.success) {
                             alert('RPP berhasil disimpan!');
                             window.location.href = '{{ route("rpp.index") }}';
@@ -450,11 +450,11 @@
                     }
                 });
             }
-            
+
             // Format langkah pembelajaran menjadi tabel
             const resultContent = document.getElementById('resultContent');
             resultContent.innerHTML = formatLangkahPembelajaran(langkahPembelajaran);
-            
+
             // Tampilkan modal
             modal.classList.remove('hidden');
         }
@@ -466,25 +466,25 @@
                 if (typeof langkahPembelajaran === 'string') {
                     // Coba ekstrak konten dari format markdown
                     const pertemuanMatches = langkahPembelajaran.match(/###\s*Pertemuan\s*\d+.*?###/gs);
-                    
+
                     if (pertemuanMatches && pertupembelajaran.length > 0) {
                         const pertemuanList = [];
-                        
+
                         pertemuanMatches.forEach((pertemuan, index) => {
                             const tujuanMatch = pertemuan.match(/Tujuan Spesifik:[\s\n]+([^#]+)/i);
                             const kegiatanMatch = pertemuan.match(/Aktivitas:[\s\n]+([^#]+)/is);
-                            
+
                             pertemuanList.push({
                                 pertemuan: `Pertemuan ${index + 1}`,
                                 tujuan: tujuanMatch ? tujuanMatch[1].trim() : 'Tidak ada tujuan spesifik',
-                                kegiatan: kegiatanMatch ? 
+                                kegiatan: kegiatanMatch ?
                                     kegiatanMatch[1].trim().split('\n')
                                         .map(k => k.replace(/^\s*[-*]\s*/, '').trim())
                                         .filter(k => k.length > 0)
                                     : ['Tidak ada kegiatan']
                             });
                         });
-                        
+
                         return `
                             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                                 <div class="p-6 border-b border-gray-200">
@@ -508,7 +508,7 @@
                                                     <td class="px-6 py-4 text-sm text-gray-700">${item.tujuan}</td>
                                                     <td class="px-6 py-4 text-sm text-gray-700">
                                                         <div class="space-y-2">
-                                                            ${Array.isArray(item.kegiatan) 
+                                                            ${Array.isArray(item.kegiatan)
                                                                 ? item.kegiatan.map((k, i) => `<div class="flex items-start">
                                                                     <span class="flex-shrink-0 h-5 w-5" style="color: var(--primary);">${i + 1}.</span>
                                                                     <span>${k}</span>
@@ -526,7 +526,7 @@
                             </div>
                         `;
                     }
-                    
+
                     // Jika tidak bisa diekstrak, tampilkan sebagai teks biasa
                     return `
                         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -544,15 +544,15 @@
                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
                         <h4 class="text-lg font-semibold mb-4">Langkah Pembelajaran</h4>
                         <div class="prose max-w-none">
-                            ${typeof langkahPembelajaran === 'string' 
-                                ? langkahPembelajaran.replace(/\n/g, '<br>') 
+                            ${typeof langkahPembelajaran === 'string'
+                                ? langkahPembelajaran.replace(/\n/g, '<br>')
                                 : JSON.stringify(langkahPembelajaran, null, 2)
                             }
                         </div>
                     </div>
                 `;
             }
-            
+
             // Jika sudah dalam format array
             if (Array.isArray(langkahPembelajaran)) {
                 return `
@@ -578,7 +578,7 @@
                                             <td class="px-6 py-4 text-sm text-gray-700">${item.tujuan || '-'}</td>
                                             <td class="px-6 py-4 text-sm text-gray-700">
                                                 <div class="space-y-2">
-                                                    ${Array.isArray(item.kegiatan) 
+                                                    ${Array.isArray(item.kegiatan)
                                                         ? item.kegiatan.map((k, i) => `<div class="flex items-start">
                                                                 <span class="flex-shrink-0 h-5 w-5" style="color: var(--primary);">${i + 1}.</span>
                                                                 <span>${k}</span>
@@ -596,7 +596,7 @@
                     </div>
                 `;
             }
-            
+
             // Jika berupa objek tapi bukan array
             if (typeof langkahPembelajaran === 'object' && langkahPembelajaran !== null) {
                 return `
@@ -607,7 +607,7 @@
                                 <div>
                                     <h5 class="font-medium text-gray-900 mb-2">${key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</h5>
                                     <div class="pl-4 text-gray-700">
-                                        ${typeof value === 'object' 
+                                        ${typeof value === 'object'
                                             ? `<pre class="whitespace-pre-wrap bg-gray-50 p-3 rounded">${JSON.stringify(value, null, 2)}</pre>`
                                             : value.replace(/\n/g, '<br>')
                                         }
@@ -618,7 +618,7 @@
                     </div>
                 `;
             }
-            
+
             // Fallback untuk format yang tidak dikenali
             return `
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -652,33 +652,33 @@
             .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
             .prose th { text-align: left; padding: 0.5em; border: 1px solid #e5e7eb; background-color: #f9fafb; }
             .prose td { padding: 0.5em; border: 1px solid #e5e7eb; }
-            
+
             /* Animasi */
             @keyframes fadeIn {
                 from { opacity: 0; transform: translateY(10px); }
                 to { opacity: 1; transform: translateY(0); }
             }
-            
+
             .animate-fadeIn {
                 animation: fadeIn 0.3s ease-out forwards;
             }
-            
+
             /* Scrollbar styling */
             ::-webkit-scrollbar {
                 width: 8px;
                 height: 8px;
             }
-            
+
             ::-webkit-scrollbar-track {
                 background: #f1f1f1;
                 border-radius: 4px;
             }
-            
+
             ::-webkit-scrollbar-thumb {
                 background: #cbd5e0;
                 border-radius: 4px;
             }
-            
+
             ::-webkit-scrollbar-thumb:hover {
                 background: #a0aec0;
             }

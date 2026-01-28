@@ -14,9 +14,9 @@ class AuthController extends Controller
     // Menampilkan form login
     public function showLoginForm()
     {
-        // Redirect ke dashboard jika sudah login
+        // Redirect ke dashboard sesuai role jika sudah login
         if (Auth::check()) {
-            return redirect('/dashboard');
+            return Auth::user()->isAdmin() ? redirect('/admin/dashboard') : redirect('/dashboard');
         }
         return view('auth.login');
     }
@@ -33,7 +33,9 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended('/dashboard')->with('success', 'Login berhasil!');
+            // Redirect ke admin dashboard jika admin, ke dashboard jika regular user
+            $redirectTo = Auth::user()->isAdmin() ? '/admin/dashboard' : '/dashboard';
+            return redirect()->intended($redirectTo)->with('success', 'Login berhasil!');
         }
 
         return back()->withErrors([
@@ -44,9 +46,9 @@ class AuthController extends Controller
     // Menampilkan form register
     public function showRegisterForm()
     {
-        // Redirect ke dashboard jika sudah login
+        // Redirect ke dashboard sesuai role jika sudah login
         if (Auth::check()) {
-            return redirect('/dashboard');
+            return Auth::user()->isAdmin() ? redirect('/admin/dashboard') : redirect('/dashboard');
         }
         return view('auth.register');
     }
@@ -86,7 +88,7 @@ class AuthController extends Controller
     {
         $bidangKeahlian = \App\Models\BidangKeahlian::all();
         $fase = \App\Models\Fase::all();
-        
+
         return view('dashboard', compact('bidangKeahlian', 'fase'));
     }
 
@@ -97,7 +99,7 @@ class AuthController extends Controller
         if (empty(config('services.google.client_id')) || empty(config('services.google.client_secret'))) {
             return redirect('/login')->with('error', 'Google Login belum dikonfigurasi. Silakan hubungi administrator.');
         }
-        
+
         return Socialite::driver('google')->redirect();
     }
 
@@ -106,10 +108,10 @@ class AuthController extends Controller
     {
         try {
             $googleUser = Socialite::driver('google')->user();
-            
+
             // Find or create user
             $user = User::where('email', $googleUser->getEmail())->first();
-            
+
             if ($user) {
                 // User exists, update google_id if not set
                 if (!$user->google_id) {
@@ -126,12 +128,14 @@ class AuthController extends Controller
                     'password' => bcrypt(Str::random(24)), // Random password
                 ]);
             }
-            
+
             // Login the user
             Auth::login($user, true);
-            
-            return redirect()->intended('dashboard')->with('success', 'Login dengan Google berhasil!');
-            
+
+            // Redirect ke admin dashboard jika admin, ke dashboard jika regular user
+            $redirectTo = $user->isAdmin() ? '/admin/dashboard' : '/dashboard';
+            return redirect()->intended($redirectTo)->with('success', 'Login dengan Google berhasil!');
+
         } catch (\Exception $e) {
             return redirect('/login')->with('error', 'Gagal login dengan Google: ' . $e->getMessage());
         }

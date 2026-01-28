@@ -162,9 +162,9 @@ class RppController extends Controller
             ->firstOrFail();
 
         $pdf = Pdf::loadView('rpp-pdf', compact('rpp'));
-        
+
         $filename = 'RPP_' . Str::slug($rpp->konsentrasiKeahlian->nama_konsentrasi ?? 'document') . '_' . date('Y-m-d') . '.pdf';
-        
+
         return $pdf->download($filename);
     }
 }

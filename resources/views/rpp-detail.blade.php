@@ -127,7 +127,7 @@
             .shadow-xl { box-shadow: none !important; }
             .backdrop-blur-sm { backdrop-filter: none !important; }
         }
-        
+
         /* Optimize for PDF generation */
         .pdf-optimized .shadow-xl {
             box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
@@ -163,14 +163,6 @@
             <a href="{{ route('rpp.index') }}" class="nav-link active">
                 <i class="fas fa-book-open w-5 text-center"></i>
                 <span>RPP Saya</span>
-            </a>
-            <a href="#" class="nav-link">
-                <i class="fas fa-graduation-cap w-5 text-center"></i>
-                <span>Mata Pelajaran</span>
-            </a>
-            <a href="#" class="nav-link">
-                <i class="fas fa-chart-line w-5 text-center"></i>
-                <span>Analisis</span>
             </a>
             <a href="#" class="nav-link">
                 <i class="fas fa-cog w-5 text-center"></i>
@@ -385,7 +377,7 @@
                                     </div>
                                 </div>
 
-                                
+
                                 @if($rpp->dimensi_profil && is_array($rpp->dimensi_profil))
                                     <div class="flex flex-wrap gap-3">
                                         @foreach($rpp->dimensi_profil as $dimensi)
@@ -432,7 +424,7 @@
                                     </div>
                                 </div>
 
-                                
+
                                 <div class="space-y-4 mt-4">
                                 <!-- Praktik Pedagogis Text -->
                                 <div class="bg-white p-5 rounded-lg border-l-4 border-primary">

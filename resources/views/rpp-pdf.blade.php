@@ -10,7 +10,7 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'DejaVu Sans', Arial, sans-serif;
             font-size: 11pt;
@@ -18,41 +18,41 @@
             color: #1f2937;
             padding: 20px;
         }
-        
+
         .header {
             text-align: center;
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid #0066CC;
         }
-        
+
         .header h1 {
             font-size: 20pt;
             font-weight: bold;
             color: #0066CC;
             margin-bottom: 8px;
         }
-        
+
         .header p {
             font-size: 12pt;
             color: #333;
             margin: 3px 0;
         }
-        
+
         .header p.subtitle {
             font-weight: bold;
         }
-        
+
         .header p.date {
             font-size: 10pt;
             color: #666;
         }
-        
+
         .section {
             margin-bottom: 25px;
             page-break-inside: avoid;
         }
-        
+
         .section-title {
             color: #0066CC;
             padding: 0 0 5px 0;
@@ -61,33 +61,33 @@
             margin: 15px 0 10px 0;
             border-bottom: 2px solid #0066CC;
         }
-        
+
         .section-content {
             padding: 0;
             margin: 10px 0;
         }
-        
+
         .info-item {
             margin: 4px 0;
             font-size: 11pt;
         }
-        
+
         .info-item strong {
             font-weight: bold;
             color: #333;
         }
-        
+
         ul {
             margin: 4px 0;
             padding-left: 20px;
             font-size: 11pt;
         }
-        
+
         ul li {
             margin: 2px 0;
             line-height: 1.5;
         }
-        
+
         .pertemuan-box {
             border: 1px solid #e5e7eb;
             padding: 10px;
@@ -97,7 +97,7 @@
             background: #fafafa;
             border-radius: 4px;
         }
-        
+
         .pertemuan-title {
             font-size: 13pt;
             font-weight: bold;
@@ -107,12 +107,12 @@
             padding: 6px 8px;
             border-radius: 4px;
         }
-        
+
         .content-wrapper {
             page-break-inside: avoid;
             break-inside: avoid;
         }
-        
+
         .content-wrapper h1,
         .content-wrapper h2,
         .content-wrapper h3,
@@ -121,17 +121,17 @@
             break-after: avoid;
             margin: 0 0 8px 0;
         }
-        
+
         .content-wrapper h1 {
             font-size: 16pt;
             color: #0066CC;
         }
-        
+
         .content-wrapper h2 {
             font-size: 15pt;
             color: #0066CC;
         }
-        
+
         .content-wrapper h3 {
             font-size: 13pt;
             color: #1a56a6;
@@ -139,42 +139,42 @@
             padding: 6px 8px;
             border-radius: 4px;
         }
-        
+
         .content-wrapper h4 {
             font-size: 12pt;
             color: #333;
         }
-        
+
         .content-wrapper p {
             margin: 0 0 8px 0;
             line-height: 1.6;
             text-align: justify;
         }
-        
+
         .content-wrapper ul,
         .content-wrapper ol {
             margin: 0 0 10px 0;
             padding-left: 25px;
             line-height: 1.6;
         }
-        
+
         .content-wrapper li {
             margin: 0 0 4px 0;
         }
-        
+
         .footer {
             margin-top: 40px;
             display: table;
             width: 100%;
         }
-        
+
         .footer-cell {
             display: table-cell;
             width: 50%;
             padding: 10px;
             vertical-align: top;
         }
-        
+
         .signature-line {
             margin-top: 60px;
             border-top: 2px solid #1f2937;
@@ -292,7 +292,7 @@
                     } else {
                         $content = $rpp->langkah_pembelajaran;
                     }
-                    
+
                     // Basic markdown conversion
                     $content = preg_replace('/^### (.+)$/m', '<h3>$1</h3>', $content);
                     $content = preg_replace('/^## (.+)$/m', '<h2>$1</h2>', $content);
