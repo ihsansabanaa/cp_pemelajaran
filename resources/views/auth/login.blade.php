@@ -5,6 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - CP Pembelajaran</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Override browser autofill styling */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px white inset !important;
+            -webkit-text-fill-color: #000000 !important;
+            box-shadow: 0 0 0 1000px white inset !important;
+            background-color: white !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        input {
+            background-color: white !important;
+            color: #000000 !important;
+        }
+
+        input::placeholder {
+            color: #9ca3af !important;
+            opacity: 1 !important;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .animate-fade-out {
+            animation: fadeOut 0.3s ease-in-out forwards;
+        }
+    </style>
 </head>
 <body class="min-h-screen flex items-center antialiased relative overflow-hidden">
     <!-- Split Background: 60% Image, 40% White -->
@@ -23,7 +76,7 @@
                 </svg>
                 <span class="text-sm font-medium">Beranda</span>
             </a>
-            
+
             <div class="w-full max-w-md my-8">
         <!-- Header -->
         <div class="text-center mb-8">
@@ -36,16 +89,20 @@
 
         <!-- Alerts -->
         @if(session('success'))
-            <div class="bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 mb-4 flex items-start gap-3">
-                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <span class="text-sm">{{ session('success') }}</span>
+            <div class="fixed top-4 right-4 z-50 max-w-md animate-fade-in" id="flash-message">
+                <div class="bg-green-50 border border-green-200 text-green-800 rounded-lg p-4 flex items-start gap-3 shadow-lg">
+                    <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span class="text-sm font-medium">{{ session('success') }}</span>
+                </div>
             </div>
         @endif
 
         @if(session('error'))
-            <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-4 flex items-start gap-3">
-                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <span class="text-sm">{{ session('error') }}</span>
+            <div class="fixed top-4 right-4 z-50 max-w-md animate-fade-in" id="flash-message">
+                <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 flex items-start gap-3 shadow-lg">
+                    <svg class="w-6 h-6 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <span class="text-sm font-medium">{{ session('error') }}</span>
+                </div>
             </div>
         @endif
 
@@ -55,12 +112,13 @@
 
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                <input 
-                    type="email" 
-                    name="email" 
+                <input
+                    type="email"
+                    name="email"
+                    autocomplete="off"
                     value="{{ old('email') }}"
-                    placeholder="nama@email.com" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('email') border-red-500 @enderror" 
+                    placeholder="nama@email.com"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('email') border-red-500 @enderror"
                     required
                 />
                 @error('email')
@@ -70,11 +128,12 @@
 
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                <input 
-                    type="password" 
-                    name="password" 
-                    placeholder="Masukkan password" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('password') border-red-500 @enderror" 
+                <input
+                    type="password"
+                    name="password"
+                    autocomplete="off"
+                    placeholder="Masukkan password"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('password') border-red-500 @enderror"
                     required
                 />
                 @error('password')
@@ -123,5 +182,21 @@
             </div>
         </div>
     </div>
+
+    <!-- Auto-dismiss flash messages after 4 seconds -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flashMessage = document.getElementById('flash-message');
+            if (flashMessage) {
+                setTimeout(function() {
+                    flashMessage.classList.remove('animate-fade-in');
+                    flashMessage.classList.add('animate-fade-out');
+                    setTimeout(function() {
+                        flashMessage.remove();
+                    }, 300);
+                }, 4000); // 4 seconds
+            }
+        });
+    </script>
 </body>
 </html>

@@ -5,6 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - CP Pembelajaran</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        /* Override browser autofill styling */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px white inset !important;
+            -webkit-text-fill-color: #000000 !important;
+            box-shadow: 0 0 0 1000px white inset !important;
+            background-color: white !important;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        input {
+            background-color: white !important;
+            color: #000000 !important;
+        }
+
+        input::placeholder {
+            color: #9ca3af !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body class="min-h-screen flex items-center antialiased relative overflow-hidden">
     <!-- Split Background: 60% Image, 40% White -->
@@ -23,7 +46,7 @@
                 </svg>
                 <span class="text-sm font-medium">Beranda</span>
             </a>
-            
+
             <div class="min-h-full flex items-center justify-center p-6 pt-20">
                 <div class="w-full max-w-lg py-8">
         <!-- Header -->
@@ -41,12 +64,13 @@
 
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
-                <input 
-                    type="text" 
-                    name="name" 
+                <input
+                    type="text"
+                    name="name"
+                    autocomplete="off"
                     value="{{ old('name') }}"
-                    placeholder="Masukkan nama lengkap" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('name') border-red-500 @enderror" 
+                    placeholder="Masukkan nama lengkap"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('name') border-red-500 @enderror"
                     required
                 />
                 @error('name')
@@ -56,12 +80,13 @@
 
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
-                <input 
-                    type="email" 
-                    name="email" 
+                <input
+                    type="email"
+                    name="email"
+                    autocomplete="off"
                     value="{{ old('email') }}"
-                    placeholder="nama@email.com" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('email') border-red-500 @enderror" 
+                    placeholder="nama@email.com"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('email') border-red-500 @enderror"
                     required
                 />
                 @error('email')
@@ -71,11 +96,12 @@
 
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-                <input 
-                    type="password" 
-                    name="password" 
-                    placeholder="Minimal 8 karakter" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('password') border-red-500 @enderror" 
+                <input
+                    type="password"
+                    name="password"
+                    autocomplete="off"
+                    placeholder="Minimal 8 karakter"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent @error('password') border-red-500 @enderror"
                     required
                 />
                 <p class="mt-1 text-sm text-gray-500">Minimal 8 karakter</p>
@@ -86,11 +112,12 @@
 
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Konfirmasi Password</label>
-                <input 
-                    type="password" 
-                    name="password_confirmation" 
-                    placeholder="Ulangi password" 
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                <input
+                    type="password"
+                    name="password_confirmation"
+                    autocomplete="off"
+                    placeholder="Ulangi password"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                     required
                 />
             </div>

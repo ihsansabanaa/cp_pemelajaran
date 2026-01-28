@@ -4,11 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class KompetensiKeahlian extends Model
+class KonsentrasiKeahlian extends Model
 {
-    protected $table = 'kompetensi_keahlian';
-    protected $primaryKey = 'id_kompetensi';
-    protected $fillable = ['id_program', 'id_bidang', 'nama_kompetensi'];
+    protected $table = 'konsentrasi_keahlian';
+    protected $primaryKey = 'id_konsentrasi';
+    protected $fillable = ['id_program', 'id_bidang', 'nama_konsentrasi'];
 
     public function programKeahlian()
     {
@@ -17,6 +17,6 @@ class KompetensiKeahlian extends Model
 
     public function mataPelajaran()
     {
-        return $this->hasMany(MataPelajaran::class, 'id_kompetensi', 'id_kompetensi');
+        return $this->hasMany(MataPelajaran::class, 'id_konsentrasi', 'id_konsentrasi');
     }
 }
